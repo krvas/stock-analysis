@@ -117,7 +117,10 @@ WIZARD_PAGES: list[Page] = [
                 context_builder=assets_in_use.assets_in_use_context,
                 post_handler=assets_in_use.assets_in_use_post,
                 settings=SettingsDecl(
-                    cannot_honour={"period": "Annual only", "view": "Fixed layout"}
+                    cannot_honour={
+                        GlobalSetting.PERIOD: Greyed("Annual only", fixed="annual"),
+                        GlobalSetting.VIEW: Greyed("Fixed layout"),
+                    },
                 ),
             ),
         ],
