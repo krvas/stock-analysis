@@ -8,6 +8,10 @@ Two kinds of names:
   column (``prefix_LocalName``), for calc-tree nodes standard labels don't cover.
 """
 
+from __future__ import annotations
+
+from typing import Final, Literal
+
 # --- standard_concept values -------------------------------------------------
 
 OPERATING_EXPENSES = [
@@ -33,9 +37,14 @@ EQUITY_PARENTS = (
     "us-gaap_StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
 )
 
-# Balance sheet calc-tree roots: assets side / liabilities-and-equity side.
+# Balance sheet calc-tree roots and the side each one totals.
+Side = Literal["assets", "liabilities"]
 BALANCE_ASSETS_ROOT = "us-gaap_Assets"
 BALANCE_LIABILITIES_EQUITY_ROOT = "us-gaap_LiabilitiesAndStockholdersEquity"
+BALANCE_ROOT_SIDES: Final[dict[str, Side]] = {
+    BALANCE_ASSETS_ROOT: "assets",
+    BALANCE_LIABILITIES_EQUITY_ROOT: "liabilities",
+}
 
 # Cash-flow subtotals.
 CFO = "us-gaap_NetCashProvidedByUsedInOperatingActivities"
