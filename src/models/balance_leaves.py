@@ -1,23 +1,15 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Final, Literal
 
 import pandas as pd
 
 from src.api.edgartools.standard_terms import (
-    BALANCE_ASSETS_ROOT,
-    BALANCE_LIABILITIES_EQUITY_ROOT,
+    BALANCE_ROOT_SIDES,
     EQUITY_PARENTS,
+    Side,
 )
 from src.models.statement import Statement, bool_flag
-
-Side = Literal["assets", "liabilities"]
-
-_ROOT_SIDES: Final[dict[str, Side]] = {
-    BALANCE_ASSETS_ROOT: "assets",
-    BALANCE_LIABILITIES_EQUITY_ROOT: "liabilities",
-}
 
 
 @dataclass(frozen=True)
@@ -55,7 +47,7 @@ def balance_leaves(balance: Statement, period: str) -> list[BalanceLeaf]:
             weight *= float(edge_weight[node])
             node = parent[node]
             chain.append(node)
-        side = _ROOT_SIDES.get(chain[-1])
+        side = BALANCE_ROOT_SIDES.get(chain[-1])
         if side is None:
             continue
         sign = -1.0 if signs is not None and signs[index] == -1 else 1.0
